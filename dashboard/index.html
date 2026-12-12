@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-Token Radar — protocols priced before their token exists</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div>
+      <h1>Pre-Token Radar</h1>
+      <p class="sub">Every protocol that records no token, priced against the traded peers in its category — and how to farm it before the launch.</p>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<section class="method" id="method">
+  <h2>How the price is built</h2>
+  <p><strong>Implied value = TVL × category multiple × growth × age × reach × scale.</strong>
+  The multiple is the median market-cap/TVL of protocols in the same category whose token already
+  trades, shrunk toward the global median so thin categories cannot swing the board. Growth is the
+  seven-day TVL change, damped and clamped. Age rewards protocols that kept users for years with no
+  token — attention debt a launch must honour. Reach adds 2% per extra chain; scale compresses the
+  multiple as TVL grows, because traded multiples do. Nothing here is a hardcoded list: change the
+  snapshot and the board re-prices itself. Protocols whose token already trades are never ranked —
+  they are the comparables, listed separately below the board.</p>
+  <div class="comps" id="comps"></div>
+</section>
+
+<section class="controls" aria-label="Board filters">
+  <label class="search">Search
+    <input id="q" type="search" placeholder="protocol, category, chain…" autocomplete="off">
+  </label>
+  <label>Category <select id="cat"></select></label>
+  <label>Chain <select id="chain"></select></label>
+  <label>Signal <select id="tag"></select></label>
+  <label>Sort by
+    <select id="sort">
+      <option value="rank">Implied value</option>
+      <option value="tvl">TVL</option>
+      <option value="growth">7-day growth</option>
+      <option value="age">Age, no token</option>
+      <option value="conf">Confidence</option>
+    </select>
+  </label>
+  <label class="check"><input id="watchOnly" type="checkbox"> Watchlist only ($50M+)</label>
+  <span class="count" id="count"></span>
+</section>
+
+<main>
+  <table class="board" id="board">
+    <thead><tr>
+      <th class="r">#</th><th>Protocol</th><th>Category</th><th class="r">TVL</th>
+      <th class="r">7d</th><th class="r">Age</th><th class="r">Multiple</th>
+      <th class="r">Implied value</th><th>Confidence</th><th>Signals</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="empty" id="empty" hidden>No protocol matches those filters. Loosen one and the board comes back.</p>
+
+  <section class="traded">
+    <h2>Already trades — the comparables, never ranked</h2>
+    <p>These protocols record a token and a market cap. They set the multiples above; ranking them
+    against pre-token protocols would be pricing the past against the future.</p>
+    <div class="traded-grid" id="traded"></div>
+  </section>
+</main>
+
+<footer>
+  <p id="foot"></p>
+  <p>Implied value is this board's claim, not a prediction that a token will launch, and not
+  financial advice. A protocol listed here records no token on DefiLlama; that is not proof it has
+  none. Farm plans assume points or a future airdrop reward real, sustained usage — size every
+  position so a zero allocation is an acceptable outcome.</p>
+</footer>
+
+<div class="scrim" id="scrim" hidden>
+  <article class="detail" role="dialog" aria-modal="true" id="detail"></article>
+</div>
+
+<script src="z-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
